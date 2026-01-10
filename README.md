@@ -1,9 +1,7 @@
 # Mental Health & Wellness Companion
 
 ## Team Members
-* **Aaron R. Pallasigue** 
-– Lead Develope
-- UI/UX Designer
+* **Aaron R. Pallasigue** – Lead Developer - UI/UX Designer
 
 ## Project Description
 A wellness awareness website designed to provide users with tools for mental health, including breathing exercises and AI-powered supportive messages.
