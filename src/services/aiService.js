@@ -1,6 +1,6 @@
 import { fallbackMessages } from './fallbackMessages.js';
 
-const API_KEY = "";
+const API_KEY = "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";
 
 export async function getAiMessage(prompt) {
   try {

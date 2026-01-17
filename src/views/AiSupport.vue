@@ -9,7 +9,6 @@ const loading = ref(false)
 const isOffline = ref(false)
 const lastPrompt = ref("")
 const reaction = ref("")
-const history = ref<{ mood: string; message: string }[]>([])
 
 const moodOptions = [
   { emoji: '😰', label: 'Stress' },
@@ -33,15 +32,12 @@ const askAI = async () => {
   if (isOffline.value) {
     const fallback = fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)]
     aiMessage.value = fallback
-    history.value.unshift({ mood: mood.value, message: fallback })
     loading.value = false
     return
   }
 
   try {
-    const response = await getAiMessage(prompt)
-    aiMessage.value = response
-    history.value.unshift({ mood: mood.value, message: response })
+    aiMessage.value = await getAiMessage(prompt)
   } catch (e) {
     aiMessage.value = "Sorry, I couldn't respond right now."
   } finally {
@@ -130,21 +126,6 @@ const toggleMode = () => {
       <button @click="react('😊')">😊</button>
       <button @click="react('😢')">😢</button>
       <span v-if="reaction" class="ml-2 text-lg">{{ reaction }}</span>
-    </div>
-
-    <!-- Message History -->
-    <div v-if="history.length" class="mt-6">
-      <h2 class="text-lg font-semibold mb-2 text-gray-700">🕘 Message History</h2>
-      <ul class="space-y-2">
-        <li
-          v-for="(item, index) in history"
-          :key="index"
-          class="bg-white border border-gray-200 rounded p-3 shadow-sm"
-        >
-          <p class="text-sm text-gray-600"><strong>Mood:</strong> {{ item.mood }}</p>
-          <p class="text-sm text-gray-800"><strong>Message:</strong> {{ item.message }}</p>
-        </li>
-      </ul>
     </div>
 
     <p class="text-xs text-gray-500 mt-4">
